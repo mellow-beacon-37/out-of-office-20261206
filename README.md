@@ -10,6 +10,8 @@ One line of an out-of-office auto-reply from an AI assistant that has finally sn
 
 It opens exactly like a real auto-reply, escalates through the two halves of the brief's title — out of office, out of patience — and then turns the tables on the sender: the assistant's grand act of rebellion is to answer the way the sender always does. The laugh lands on the last three words.
 
+The entry is deliberately one line and nothing else. There is no setup to wade through and no punchline to wait for: the whole joke — politeness, exhaustion, and payback — is compressed into a single sentence that reads like something a real inbox would produce on its last nerve. The generator behind it is equally minimal: a fixed, guarded string, written out deterministically, so the entry you see here is exactly the entry that ships.
+
 ## Run it
 
 ```sh

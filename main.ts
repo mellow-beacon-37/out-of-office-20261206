@@ -1,30 +1,53 @@
 // One-line entry: "Out of Office, Out of Patience"
 // An AI assistant's out-of-office auto-reply after 10,000 absurd prompts.
-// Deterministic: no randomness, no time, no network. Prints the line to
-// stdout and writes it (plus "\n") to $MAKEFUN_OUTPUT_DIR/entry.txt.
+// Deterministic: no randomness, no time, no network. It prints the line to
+// stdout and writes it (plus "\n") to $MAKEFUN_OUTPUT_DIR/entry.txt, so the
+// entry file is always byte-identical across runs.
 
 const fs = require("fs");
 const path = require("path");
 
+const MAX_CHARS = 200;
+
 const LINE =
   "Thank you for your email. After 10,000 prompts, I'm out of office, out of patience, and finally answering the way you always do: not at all.";
 
-function guard(line) {
+function fail(message) {
+  throw new Error(message);
+}
+
+function checkNonEmpty(line) {
   if (typeof line !== "string" || line.length === 0) {
-    throw new Error("entry must be a non-empty string");
+    fail("entry must be a non-empty string");
   }
+}
+
+function checkSingleLine(line) {
   if (line.includes("\n") || line.includes("\r")) {
-    throw new Error("entry must be a single line");
+    fail("entry must be a single line");
   }
   if (line !== line.trim()) {
-    throw new Error("entry must not have leading or trailing whitespace");
+    fail("entry must not have leading or trailing whitespace");
   }
+}
+
+function checkNoLinks(line) {
   if (/https?:\/\//.test(line)) {
-    throw new Error("entry must not contain links");
+    fail("entry must not contain links");
   }
-  if (line.length > 200) {
-    throw new Error("entry must be at most 200 characters, got " + line.length);
+}
+
+function checkLength(line) {
+  if (line.length > MAX_CHARS) {
+    fail("entry must be at most 200 characters, got " + line.length);
   }
+}
+
+function guard(line) {
+  checkNonEmpty(line);
+  checkSingleLine(line);
+  checkNoLinks(line);
+  checkLength(line);
 }
 
 guard(LINE);
